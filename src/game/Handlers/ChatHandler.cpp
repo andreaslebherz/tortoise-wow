@@ -93,6 +93,10 @@ bool WorldSession::ProcessChatMessageAfterSecurityCheck(std::string& msg, uint32
         script->OnBeforeSendChatMessage(GetPlayer(), msgType, lang, msg);
     });
 
+    // A hook consumes a message (e.g. an addon frame) by emptying it; ParseCommands asserts on empty text.
+    if (msg.empty())
+        return false;
+
     ChatHandler handler(this);
 
 #ifdef ENABLE_ELUNA

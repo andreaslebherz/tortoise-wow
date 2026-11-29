@@ -1886,6 +1886,14 @@ uint8 ScriptMgr::GetBotRoles(Player* who)
     return roles;
 }
 
+uint32 ScriptMgr::GetBotSellPrice(Player* who, Item const* item)
+{
+    uint32 price = 0;
+    ScriptRegistry<PlayerScript>::ForEachEnabledHook(PLAYERHOOK_GET_BOT_SELL_PRICE,
+        [&](PlayerScript* script) { if (!price) price = script->GetBotSellPrice(who, item); });
+    return price;
+}
+
 bool ScriptMgr::OnAddonMessage(Player* from, std::string const& msg)
 {
     bool consumed = false;
