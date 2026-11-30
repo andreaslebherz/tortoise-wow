@@ -39,6 +39,7 @@
 #include <optional>
 #include <set>
 
+struct BotGroupAdvert;
 struct AreaTriggerEntry;
 struct CleanDamage;
 class Aura;
@@ -1614,6 +1615,7 @@ class ScriptMgr
         bool IsBotManaged(Player* who);
         uint8 GetBotRoles(Player* who);
         uint32 GetBotSellPrice(Player* who, Item const* item);
+        bool OnBotGroupAdvert(Player* bot, BotGroupAdvert const& advert);
         bool OnAddonMessage(Player* from, std::string const& msg);
         bool OnGossipSelect(Player* pPlayer, Creature* pCreature, uint32 sender, uint32 action, const char* code);
         bool OnGossipSelect(Player* pPlayer, GameObject* pGameObject, uint32 sender, uint32 action, const char* code);

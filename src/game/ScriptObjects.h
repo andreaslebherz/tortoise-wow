@@ -4,6 +4,7 @@
 #include "ScriptMgr.h"
 #include "Chat.h"
 #include <vector>
+#include <string>
 
 class AuctionHouseObject;
 class AuctionEntry;
@@ -153,8 +154,38 @@ enum PlayerHook
     PLAYERHOOK_IS_MANAGED_BOT,
     PLAYERHOOK_GET_BOT_ROLES,
     PLAYERHOOK_GET_BOT_SELL_PRICE,
+    PLAYERHOOK_ON_BOT_GROUP_ADVERT,
     PLAYERHOOK_ON_ADDON_MESSAGE,
     PLAYERHOOK_END
+};
+
+enum BotGroupAdvertKind : uint8
+{
+    BOT_GROUP_ADVERT_WITHDRAW   = 0,  // the bot stopped asking
+    BOT_GROUP_ADVERT_LFM        = 1,  // the bot leads a group that needs members
+    BOT_GROUP_ADVERT_LFG        = 2,  // the bot looks for a group to join
+    BOT_GROUP_ADVERT_PLAYER_LFM = 3,  // a real player posted that his group needs members
+    BOT_GROUP_ADVERT_PLAYER_LFG = 4,  // a real player posted that he looks for a group
+    BOT_GROUP_ADVERT_QUERY      = 5,  // asks whether a module answers this bot's group whispers itself
+};
+
+/**
+ * @brief A public group request as chat posted it, by a managed bot or by a real player.
+ */
+struct BotGroupAdvert
+{
+    uint8 kind = BOT_GROUP_ADVERT_WITHDRAW;
+    uint32 mapId = 0;               // the dungeon or raid map, 0 when the post named none
+    std::string label;              // how the post wrote the dungeon, e.g. "sm lib"
+    uint8 minLevel = 0;
+    uint8 maxLevel = 0;
+    uint8 size = 5;
+    uint8 have = 1;                 // members the post claims, the poster included
+    uint8 needTanks = 0;
+    uint8 needHealers = 0;
+    uint8 needDamage = 0;
+    uint8 role = 0;                 // the poster's own role: 0 unknown, 1 tank, 2 healer, 3 damage
+    uint32 ttlSec = 0;              // how long the request stands without a repost
 };
 
 class PlayerScript : public ScriptObject
@@ -210,6 +241,8 @@ class PlayerScript : public ScriptObject
         virtual uint8 GetBotRoles(Player* /*who*/) { return 0; }
         // What a managed bot asks for an item in a trade window, in copper; 0 when it would not sell it.
         virtual uint32 GetBotSellPrice(Player* /*who*/, Item const* /*item*/) { return 0; }
+        // A chat module tells the bot module about a group post (see BotGroupAdvertKind); true when a module took it.
+        virtual bool OnBotGroupAdvert(Player* /*bot*/, BotGroupAdvert const& /*advert*/) { return false; }
 
         // A module may take an addon message as a command of its own. Return true
         // when the text was consumed; the core then does not relay it.

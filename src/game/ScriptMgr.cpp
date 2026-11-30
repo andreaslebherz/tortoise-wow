@@ -1894,6 +1894,14 @@ uint32 ScriptMgr::GetBotSellPrice(Player* who, Item const* item)
     return price;
 }
 
+bool ScriptMgr::OnBotGroupAdvert(Player* bot, BotGroupAdvert const& advert)
+{
+    bool taken = false;
+    ScriptRegistry<PlayerScript>::ForEachEnabledHook(PLAYERHOOK_ON_BOT_GROUP_ADVERT,
+        [&](PlayerScript* script) { if (!taken) taken = script->OnBotGroupAdvert(bot, advert); });
+    return taken;
+}
+
 bool ScriptMgr::OnAddonMessage(Player* from, std::string const& msg)
 {
     bool consumed = false;
