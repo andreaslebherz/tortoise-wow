@@ -155,6 +155,7 @@ enum PlayerHook
     PLAYERHOOK_GET_BOT_ROLES,
     PLAYERHOOK_GET_BOT_SELL_PRICE,
     PLAYERHOOK_ON_BOT_GROUP_ADVERT,
+    PLAYERHOOK_ON_QUEST_ABANDON,
     PLAYERHOOK_ON_ADDON_MESSAGE,
     PLAYERHOOK_END
 };
@@ -243,6 +244,8 @@ class PlayerScript : public ScriptObject
         virtual uint32 GetBotSellPrice(Player* /*who*/, Item const* /*item*/) { return 0; }
         // A chat module tells the bot module about a group post (see BotGroupAdvertKind); true when a module took it.
         virtual bool OnBotGroupAdvert(Player* /*bot*/, BotGroupAdvert const& /*advert*/) { return false; }
+        // A player abandoned a quest from the quest log (after it left the log).
+        virtual void OnQuestAbandon(Player* /*player*/, uint32 /*questId*/) {}
 
         // A module may take an addon message as a command of its own. Return true
         // when the text was consumed; the core then does not relay it.

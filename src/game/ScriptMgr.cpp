@@ -1902,6 +1902,12 @@ bool ScriptMgr::OnBotGroupAdvert(Player* bot, BotGroupAdvert const& advert)
     return taken;
 }
 
+void ScriptMgr::OnQuestAbandon(Player* player, uint32 questId)
+{
+    ScriptRegistry<PlayerScript>::ForEachEnabledHook(PLAYERHOOK_ON_QUEST_ABANDON,
+        [&](PlayerScript* script) { script->OnQuestAbandon(player, questId); });
+}
+
 bool ScriptMgr::OnAddonMessage(Player* from, std::string const& msg)
 {
     bool consumed = false;

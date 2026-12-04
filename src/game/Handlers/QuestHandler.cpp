@@ -532,6 +532,9 @@ void WorldSession::HandleQuestLogRemoveQuest(WorldPacket& recv_data)
             }
 
             _player->SetQuestStatus(quest, QUEST_STATUS_NONE);
+            _player->SetQuestSlot(slot, 0);
+            sScriptMgr.OnQuestAbandon(_player, quest);
+            return;
         }
 
         _player->SetQuestSlot(slot, 0);

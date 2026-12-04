@@ -1616,6 +1616,7 @@ class ScriptMgr
         uint8 GetBotRoles(Player* who);
         uint32 GetBotSellPrice(Player* who, Item const* item);
         bool OnBotGroupAdvert(Player* bot, BotGroupAdvert const& advert);
+        void OnQuestAbandon(Player* player, uint32 questId);
         bool OnAddonMessage(Player* from, std::string const& msg);
         bool OnGossipSelect(Player* pPlayer, Creature* pCreature, uint32 sender, uint32 action, const char* code);
         bool OnGossipSelect(Player* pPlayer, GameObject* pGameObject, uint32 sender, uint32 action, const char* code);
